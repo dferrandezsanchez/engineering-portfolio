@@ -4,8 +4,6 @@
 
 Engineering case studies, architecture decisions and technical evidence from real digital products.
 
-> **Status: work in progress.** This repository is being prepared and is not yet published. Case studies are added one at a time, and each one shows its own review status.
-
 ## Purpose
 
 [danielferrandez.dev](https://danielferrandez.dev) presents the products. This repository documents the engineering behind them:
