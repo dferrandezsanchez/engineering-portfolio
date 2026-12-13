@@ -64,3 +64,8 @@ engineering-portfolio/
 ## Contact
 
 [Website](https://danielferrandez.dev) · [LinkedIn](https://www.linkedin.com/in/danielferrandezsanchez/)
+
+## Copyright
+
+© 2026 Daniel Ferrández Sánchez. All rights reserved.
+See [Copyright and usage terms](COPYRIGHT.md).
