@@ -1,37 +1,69 @@
 # Stelios: AI-assisted development
 
-> **Template.** This document has not been written yet. Replace every placeholder in square brackets before publishing.
+[Overview](README.md) · [Architecture](architecture.md) · [Engineering decisions](engineering-decisions.md) · [Quality and delivery](quality-and-delivery.md) · **AI-assisted development**
 
-Status labels: **Verified** · **Documented** · **Planned**. See [evidence standards](../../README.md#evidence-standards).
+## Two different things
 
-This document keeps two topics apart.
+| | Status in Stelios |
+|---|---|
+| **AI-assisted development**: AI used to build the product | Used throughout the product lifecycle (**Documented**) |
+| **AI-powered product features**: AI used by the product | **None.** On 13 December 2026, no AI SDKs, model APIs or model calls were found in the codebase (**Verified**). Routine suggestions remain an *exploratory product hypothesis*. |
 
-## 1. Integrated AI
+Everything below concerns AI-assisted development.
 
-AI features that are part of the product itself.
+## Human-led product direction
 
-[Describe each feature, or state explicitly that the product has none.]
+I defined the problem, the scope, the architecture, the priorities and the releases. AI helped me to explore, draft, implement and review. It did not set the direction or approve changes.
 
-| Feature | Purpose | Status |
-|---|---|---|
-| [feature or "None"] | [purpose] | [Verified / Documented / Planned] |
+## Where AI was used
 
-## 2. AI-assisted development
+The project records mention eight AI tools: ChatGPT, Claude, Claude Code, Codex, Gemini, Kiro, OpenCode and Stitch (**Documented**). Together they supported research and planning, product definition, UX and architecture analysis, implementation, testing, technical review and documentation. The records do not tie each of these areas to a particular tool, so this case study does not either.
 
-AI used during the engineering process to build the product.
+Implementation is the exception. Pull requests and repository metadata show that Claude Code and Codex made code changes in the repository (**Verified**).
 
-### Workflow
+What matters is the method, not the number of tools. Whichever tool was involved, the work followed the same governance, review and validation described below, and responsibility for the product and its technical decisions stayed with me.
 
-[Which tasks were assisted and how the work was organised.]
+## Iterative method
 
-### Human oversight
+1. **Plan** the change: the problem, the affected modules and the validation required.
+2. **Implement** in small increments on a dedicated branch.
+3. **Validate** locally with the commands CI runs.
+4. **Review** the diff and open a pull request.
+5. **Merge** after a green CI run, then release through a version tag.
 
-[How AI output was reviewed, tested and approved before merging.]
+This is a disciplined iterative workflow, **not formal Spec-Driven Development**: no versioned specification documents drive implementation (**Verified**).
 
-### Guardrails
+## Agent instructions and governance
 
-[Rules, checks and limits applied to AI-generated changes.]
+One versioned instruction file is the source of truth for people and agents alike. The agent-specific files simply point to it. It defines:
 
-### Lessons learned
+- the architecture rules and their dependency direction;
+- the validation commands that must pass;
+- the API and production rules, such as keeping the contract current and never running destructive migrations automatically;
+- the Git and documentation conventions;
+- five review procedures: architecture review, API contract, quality audit, product UI and production readiness.
 
-[What worked, what did not, and what changed as a result.]
+These procedures are documented practice, not automated checks (**Verified**).
+
+## Review and validation
+
+- **Rules backed by tests.** The architecture rules in the instructions are also enforced by [tests](quality-and-delivery.md#testing-strategy).
+- **Same gates for everyone.** Every change goes through a pull request and the [quality gates](quality-and-delivery.md#quality-gates). AI-assisted and manual changes face the same checks.
+- **Small scope.** Changes are kept small, with Conventional Commits and documentation updated alongside behaviour. Larger features, such as permissions, were delivered across several pull requests (**Verified**, change history).
+
+## Human accountability
+
+AI-assisted commits carry a co-author trailer, for transparency. It shows where AI was involved. It is not a measure of productivity or of AI's share of the work.
+
+I remain responsible for correctness, security, data protection and release decisions.
+
+## Lessons learned
+
+These are my own conclusions, each grounded in a practice that is visible in the project. They are judgements, not measured results.
+
+1. **Instructions need enforcement.** Written rules guide both agents and people, and automated tests make the important ones hard to break.
+2. **One source of truth for agents.** A single versioned instruction file avoids contradictory guidance between tools.
+3. **Small changes keep AI output reviewable.** Focused branches and pull requests keep each diff small enough to review properly.
+4. **CI is the common standard.** The same objective gates apply whoever, or whatever, wrote the change.
+5. **Human-led, user-informed product direction.** Priorities came from my judgement and from pilot feedback, not from what the tools could generate ([D-08](engineering-decisions.md#d-08-evolution-driven-by-pilot-feedback)).
+6. **Process controls must be explicit.** When the platform enforced less, the safeguards had to be written down and automated as explicit controls ([controls](quality-and-delivery.md#controls-by-type)).

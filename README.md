@@ -17,21 +17,22 @@ Engineering case studies, architecture decisions and technical evidence from rea
 
 ## Case studies
 
-| Project | Status |
-|---|---|
-| [Stelios](projects/stelios/README.md) | Template: content not yet written |
+| Project | Focus | Status |
+|---|---|---|
+| [Stelios](projects/stelios/README.md) | Multi-tenant SaaS for trainers: Clean Architecture, tenant isolation, quality gates and gated releases | Completed |
 
 More case studies will be added later.
 
 ## Evidence standards
 
-Every claim in this repository is labelled with one of three statuses:
+Every claim in this repository is labelled with its evidence level:
 
 | Label | Meaning |
 |---|---|
-| **Verified** | Checked against a primary source, such as CI runs, repository settings, deployed behaviour or logs, on the date given. |
+| **Verified** | Checked against a primary source on the date given, such as CI runs, repository settings, deployed behaviour or logs. |
 | **Documented** | Stated in the project's own documentation or decision records, but not independently re-checked for this portfolio. |
-| **Planned** | Intended or in progress. Not yet delivered. |
+
+Future items are described with a non-committal status, such as *under consideration*, *future possibility* or *exploratory hypothesis*. They are not a roadmap.
 
 Additional rules:
 
