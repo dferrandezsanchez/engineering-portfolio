@@ -20,8 +20,12 @@ Engineering case studies, architecture decisions and technical evidence from rea
 | Project | Focus | Status |
 |---|---|---|
 | [Stelios](projects/stelios/README.md) | Multi-tenant SaaS for trainers: Clean Architecture, tenant isolation, quality gates and gated releases | Completed |
-
-More case studies will be added later.
+| [Alpha Taller](projects/alpha-taller/README.md) | Multi-branch SaaS for vehicle repair workshops: order lifecycle in the database, concurrency control, server-held time tracking | Completed |
+| [Landing72](projects/landing72/README.md) | Commercial pipeline for landing pages: lead capture, paid funnel, AI demo generator behind a deterministic planner and a blocking gate | Completed |
+| [KLENOS](projects/klenos/README.md) | Native iPhone training app: deterministic recommendation engine, local-first data, multi-agent development | Completed |
+| [Yagual Ads Auditor](projects/yagual-ads-auditor/README.md) | Claude agent over Google Ads through an MCP server and read-only n8n tools | Completed |
+| [Discover](projects/discover/README.md) | Native Android events app fed by a scheduled, serverless ingestion pipeline | Completed |
+| [Respondia](projects/respondia/README.md) | Pre-launch subscription service: sign-up, trial and billing boundary in n8n, passwordless customer area | Completed |
 
 ## Evidence standards
 
